@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: fxdeals_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mohamed@1230
+      POSTGRES_DB: fxDeals
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - fx-network
+
+  # --- Backend Service ---
+  app:
+    build: .
+    container_name: fxdeals_backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/fxDeals
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=mohamed@1230
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+    networks:
+      - fx-network
+
+networks:
+  fx-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

@@ -1,0 +1,64 @@
+package com.deliveryoptimizer.DTO;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalTime;
+import java.util.List;
+
+@Getter
+@Setter
+@AllArgsConstructor
+public class CustomerDTO {
+    private Long id;
+    private String name;
+    private String address;
+    private double longitude;
+    private double latitude;
+    private String preferredTimeSlot;
+
+
+    private List<Long> deliveryIds;
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(double longitude) {
+        this.longitude = longitude;
+    }
+
+    public double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(double latitude) {
+        this.latitude = latitude;
+    }
+
+    public String getPreferredTimeSlot() {
+        return preferredTimeSlot;
+    }
+
+    public void setPreferredTimeSlot(String preferredTimeSlot) {
+        this.preferredTimeSlot = preferredTimeSlot;
+    }
+
+    // --- Getters and Setters (Abbreviated for clarity, assume all are present) ---
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public List<Long> getDeliveryIds() { return deliveryIds; }
+    public void setDeliveryIds(List<Long> deliveryIds) { this.deliveryIds = deliveryIds; }
+}

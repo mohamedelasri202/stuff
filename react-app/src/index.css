@@ -1,0 +1,12 @@
+.Students {
+  font-family: Arial, sans-serif;
+  font-size: 1rem; 
+  padding: 20px;
+  margin: 10px;
+  border: 2px solid #333; 
+  border-radius: 8px; 
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+
+.Students p {
+  margin: 5px 0; 
+}}
